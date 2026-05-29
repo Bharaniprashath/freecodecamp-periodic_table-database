@@ -27,7 +27,7 @@ DISPLAY_DATA(){
 
     TYPE=$($PSQL "SELECT type FROM types WHERE type_id=$TYPE_ID")
 
-    # echo "The element with atomic number $ATOMIC_NUMBER is $NAME ($NSYMBOL). It's a $TYPE, with a mass of $ATOMIC_MASS amu. $NAME has a melting point of $MELTING_POINT celsius and a boiling point of $BOILING_POINT celsius."
+    echo "The element with atomic number $ATOMIC_NUMBER is $NAME ($NSYMBOL). It's a $TYPE, with a mass of $ATOMIC_MASS amu. $NAME has a melting point of $MELTING_POINT celsius and a boiling point of $BOILING_POINT celsius."
   fi
 }
 
