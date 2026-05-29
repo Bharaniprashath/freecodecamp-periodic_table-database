@@ -17,15 +17,15 @@ DISPLAY_DATA(){
       NSYMBOL=$ICON
     done <<< "$1"
     
-    # while IFS="|" read AM MPC BPC TPID
-    # do
-    #   ATOMIC_MASS=$AM
-    #   MELTING_POINT=$MPC
-    #   BOILING_POINT=$BPC
-    #   TYPE_ID=$TPID
-    # done < <($PSQL "SELECT atomic_mass, melting_point_celsius, boiling_point_celsius, type_id FROM properties WHERE atomic_number=$ATOMIC_NUMBER;")
+    while IFS="|" read AM MPC BPC TPID
+    do
+      ATOMIC_MASS=$AM
+      MELTING_POINT=$MPC
+      BOILING_POINT=$BPC
+      TYPE_ID=$TPID
+    done < <($PSQL "SELECT atomic_mass, melting_point_celsius, boiling_point_celsius, type_id FROM properties WHERE atomic_number=$ATOMIC_NUMBER;")
 
-    # TYPE=$($PSQL "SELECT type FROM types WHERE type_id=$TYPE_ID")
+    TYPE=$($PSQL "SELECT type FROM types WHERE type_id=$TYPE_ID")
 
     # echo "The element with atomic number $ATOMIC_NUMBER is $NAME ($NSYMBOL). It's a $TYPE, with a mass of $ATOMIC_MASS amu. $NAME has a melting point of $MELTING_POINT celsius and a boiling point of $BOILING_POINT celsius."
   fi
